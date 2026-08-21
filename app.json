@@ -28,7 +28,20 @@
     },
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O aplicativo usa a galeria para anexar fotos dos buracos.",
+          "cameraPermission": "O aplicativo usa a câmera para fotografar os buracos."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O aplicativo usa sua localização para preencher o endereço do buraco."
+        }
+      ]
     ]
   }
 }

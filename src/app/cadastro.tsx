@@ -41,7 +41,7 @@ export default function Cadastro() {
 
       await criarUsuario(db, nome, email, telefone, senha)
       Alert.alert('Sucesso', 'Usuário criado com sucesso!')
-      router.replace('/')
+      router.replace('/login')
     } catch (erro) {
       Alert.alert('Erro', 'Não foi possível criar o usuário.')
     } finally {
@@ -50,7 +50,7 @@ export default function Cadastro() {
   }
 
   return (
-    <Screen titulo="Criar usuário">
+    <Screen titulo="Criar usuário" aoVoltar={() => router.back()}>
       <Input placeholder="Nome" value={nome} onChangeText={setNome} />
 
       <Input

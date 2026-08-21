@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 
-const VERSAO_BANCO = 1;
+const VERSAO_BANCO = 2;
 
 export async function migrarBanco(
   db: SQLite.SQLiteDatabase
@@ -44,6 +44,8 @@ export async function migrarBanco(
 
         foto_uri TEXT NOT NULL,
 
+        status TEXT NOT NULL DEFAULT 'pendente',
+
         criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
         FOREIGN KEY (usuario_id)
@@ -62,6 +64,15 @@ export async function migrarBanco(
     `);
 
     versaoAtual = 1;
+  }
+
+  if (versaoAtual === 1) {
+    await db.execAsync(`
+      ALTER TABLE buracos
+      ADD COLUMN status TEXT NOT NULL DEFAULT 'pendente';
+    `);
+
+    versaoAtual = 2;
   }
 
   await db.execAsync(
